@@ -1,0 +1,33 @@
+﻿Explanation:
+We are optimising the BBOB function using two different acquisition functions PI and UCB. Acquisition functions help in finding what next points/input to choose in order to find the maxima/minima. (In the case of BBOB, minima)
+
+
+
+
+PI (Probability of Improvement):
+This uses exploitative strategy, tries to exploit the points that it thinks will give the best result
+1. Landscape (1st plot): It is plotted on the landscape of the function that we are optimising (so BBOB, fid = 8, in this case. 
+In the case of PI, we see the circles are the initial points (that are taken randomly in our case), so they are scattered all over the landscape and stay the same for UCB too.
+The crosses are the subsequent point that we try in order to find the minima, as we can see in this case a lot of crosses are cluttered around the incumbent point, ie, it exploits the points around the incumbent a lot because it is the minima.
+Incumbent in both the cases (PI and UCB) remains the same as we are testing it on the same function, not necessarily the case always of course, but in our case that happened.
+
+
+2. Incumbent Cost Trajectory (2nd plot): This is the plot of best objective function value found so far against the number of trials, we see the first steep drop that happens from the initial points and that are randomly chosen, so we found far better points initially easily (not PI or UCB specific, but model-based design outperforms the random-design). We see the first flat region longer, suggesting that PI sticks to minima it found more. When we do see the steep after that, it is more gradual suggesting that PI is taking safer steps by exploiting the best point it think is, and not taking huge risks(explorations), gradual steps also suggest that PI is not about the magnitude of improvement, rather it is about the probability of Improvement, the highest probability of a point beating the current incumbent by at least epsilon. Finally we found the incumbent point, and the graph stays the same after that as there is no better point than this. But it suggests that PI can stick to local minima in some cases, as it doesn’t encourage exploration much.
+
+
+
+
+UCB (Upper Confidence Bound)
+This uses a balance of maximisation and uncertainty, tries to explore too along with exploiting
+1. Landscape (1st plot): The circles are the same as in the case of PI as these are the initial points taken in random.
+The crosses however are more scattered all over the graph as opposed to PI which were cluttered around the incumbent point, suggesting that UCB explores more varied input, and not only which it thinks will maximise the objective function value, ie, explicitly encouraging exploration in the uncertain areas.
+The incumbent point stays the same as in case of PI.
+2. Incumbent Cost Trajectory (2nd plot): We see here a shorter initial flatter region as compared to PI, suggesting that it doesn’t stick too much to the points that seem to optimise objective function value but also explores in the uncertain areas. The steep descent after the first flat region to the incumbent point suggests that it took explorative steps directly and less gradually as opposed to PI in which case it was more gradual.
+
+
+
+
+
+
+PS: I really enjoyed reading the papers and info that were presented initially in the task, and going through the tutorial link also taught me well enough about SMAC.
+I understood the main task to do was just to optimise the BBOB function using both PI and UCB acquisition function and analyse the difference between the two plots and so I did, if there was more in the task that I was supposed to do, please do let me know
